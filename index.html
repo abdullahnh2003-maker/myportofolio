@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Abdullah-b. — Portfolio</title>
+    <link rel="icon" type="image/jpeg" href="./galeri/logo.jpeg" />
+    <link rel="apple-touch-icon" href="./galeri/logo.jpeg" />
     <meta
       name="description"
       content="Portfolio of Abdullah, a front-end web developer from Bantul, Indonesia."
@@ -28,8 +30,13 @@
         var d = document.documentElement;
         d.classList.add("js");
         var t = null;
-        try { t = localStorage.getItem("theme"); } catch (e) {}
-        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (!t)
+          t = matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
         d.setAttribute("data-theme", t);
       })();
     </script>
@@ -47,8 +54,14 @@
     <!-- ========== NAV ========== -->
     <header class="nav" id="nav">
       <div class="container nav__inner">
-        <a href="#home" class="logo" aria-label="Abdullah-b — home">
-          Abdullah<span>-b.</span>
+        <a href="#home" class="logo logo--brand" aria-label="Abdullah-b — home">
+          <img
+            src="./galeri/logo.jpeg"
+            alt="Abdullah-b. logo"
+            class="logo__img"
+            id="brandLogo"
+          />
+          <span>Abdullah<span>-b.</span></span>
         </a>
 
         <nav class="nav__links" aria-label="Main">
@@ -117,18 +130,46 @@
               <a href="#skills" class="btn btn--ghost">My Skills</a>
             </div>
 
-            <ul class="socials reveal" style="--d: 320ms" aria-label="Social links">
+            <ul
+              class="socials reveal"
+              style="--d: 320ms"
+              aria-label="Social links"
+            >
               <li>
-                <a href="https://www.instagram.com/_abdullahnh/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a
+                  href="https://www.instagram.com/_abdullahnh/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
               </li>
               <li>
-                <a href="https://www.youtube.com/@Abdullah-u8p7x" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a
+                  href="https://www.youtube.com/@Abdullah-u8p7x"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  ><i class="fa-brands fa-youtube"></i
+                ></a>
               </li>
               <li>
-                <a href="https://wa.me/6285729670353" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a
+                  href="https://wa.me/6285729670353"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  ><i class="fa-brands fa-whatsapp"></i
+                ></a>
               </li>
               <li>
-                <a href="https://github.com/abdullahnh2003-maker" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a
+                  href="https://github.com/abdullahnh2003-maker"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  ><i class="fa-brands fa-github"></i
+                ></a>
               </li>
             </ul>
           </div>
@@ -137,10 +178,18 @@
             <div class="avatar">
               <img src="./galeri/saya.jpg" alt="Photo of Abdullah" />
             </div>
-            <span class="chip chip--1"><i class="fa-brands fa-html5"></i> HTML</span>
-            <span class="chip chip--2"><i class="fa-brands fa-css3-alt"></i> CSS</span>
-            <span class="chip chip--3"><i class="fa-brands fa-js"></i> JavaScript</span>
-            <span class="chip chip--4"><i class="fa-brands fa-python"></i> Python</span>
+            <span class="chip chip--1"
+              ><i class="fa-brands fa-html5"></i> HTML</span
+            >
+            <span class="chip chip--2"
+              ><i class="fa-brands fa-css3-alt"></i> CSS</span
+            >
+            <span class="chip chip--3"
+              ><i class="fa-brands fa-js"></i> JavaScript</span
+            >
+            <span class="chip chip--4"
+              ><i class="fa-brands fa-python"></i> Python</span
+            >
           </div>
         </div>
 
@@ -160,15 +209,17 @@
 
           <div class="about__text">
             <p class="kicker reveal">Get to know me</p>
-            <h2 class="title reveal" style="--d: 60ms">About <span class="grad-red">Me</span></h2>
+            <h2 class="title reveal" style="--d: 60ms">
+              About <span class="grad-red">Me</span>
+            </h2>
             <p class="reveal" style="--d: 120ms">
-              My name is <strong>Abdullah</strong>, I am Indonesian. I was born in Bantul on
-              05 March 2010.
+              My name is <strong>Abdullah</strong>, I am Indonesian. I was born
+              in Bantul on 05 March 2010.
             </p>
             <p class="reveal" style="--d: 180ms">
-              I am a front-end web developer. I can make websites more interactive with
-              animation. I have learned HTML and CSS, and I use Visual Studio Code as my
-              source code editor.
+              I am a front-end web developer. I can make websites more
+              interactive with animation. I have learned HTML and CSS, and I use
+              Visual Studio Code as my source code editor.
             </p>
 
             <div class="stats reveal" style="--d: 240ms">
@@ -194,28 +245,54 @@
         <div class="container">
           <header class="section__head">
             <p class="kicker reveal">Selected work</p>
-            <h2 class="title reveal" style="--d: 60ms">My <span class="grad-red">Projects</span></h2>
+            <h2 class="title reveal" style="--d: 60ms">
+              My <span class="grad-red">Projects</span>
+            </h2>
             <p class="section__sub reveal" style="--d: 120ms">
-              Pick a category — the projects open in a floating window, so you never leave this page.
+              Pick a category — the projects open in a floating window, so you
+              never leave this page.
             </p>
           </header>
 
           <div class="projects">
-            <button class="pcard card reveal" type="button" data-open="it" style="--cover: url('./galeri/portofolio.jpg')">
-              <span class="pcard__top"><i class="fa-solid fa-laptop-code"></i><em data-count-for="it">0</em></span>
+            <button
+              class="pcard card reveal"
+              type="button"
+              data-open="it"
+              style="--cover: url(&quot;./galeri/portofolio.jpg&quot;)"
+            >
+              <span class="pcard__top"
+                ><i class="fa-solid fa-laptop-code"></i
+                ><em data-count-for="it">0</em></span
+              >
               <span class="pcard__body">
                 <strong>IT Project</strong>
                 <small>Websites, Python &amp; Django work</small>
-                <span class="pcard__go">Open <i class="fa-solid fa-arrow-right"></i></span>
+                <span class="pcard__go"
+                  >Open <i class="fa-solid fa-arrow-right"></i
+                ></span>
               </span>
             </button>
 
-            <button class="pcard card reveal" type="button" data-open="arab" style="--d: 80ms; --cover: url('https://images.pexels.com/photos/20271880/pexels-photo-20271880.jpeg')">
-              <span class="pcard__top"><i class="fa-solid fa-language"></i><em data-count-for="arab">0</em></span>
+            <button
+              class="pcard card reveal"
+              type="button"
+              data-open="arab"
+              style="
+                --d: 80ms;
+                --cover: url(&quot;https://images.pexels.com/photos/20271880/pexels-photo-20271880.jpeg&quot;);
+              "
+            >
+              <span class="pcard__top"
+                ><i class="fa-solid fa-language"></i
+                ><em data-count-for="arab">0</em></span
+              >
               <span class="pcard__body">
                 <strong>Bahasa Arab</strong>
                 <small>Arabic vlog projects</small>
-                <span class="pcard__go">Open <i class="fa-solid fa-arrow-right"></i></span>
+                <span class="pcard__go"
+                  >Open <i class="fa-solid fa-arrow-right"></i
+                ></span>
               </span>
             </button>
 
@@ -226,31 +303,65 @@
               data-unit-1="https://drive.google.com/file/d/1SjcqTUZEpcXDGz41GlLvTYgDqBaZAB3Z/view?usp=drivesdk"
               data-unit-2="https://drive.google.com/file/d/1XxkoDpQVuER2LyuaCZ5cfM9LHikg9gqd/view?usp=drivesdk"
               data-unit-3="https://drive.google.com/file/d/1ca6zm6BjXAmKA8GKzQCK5s5Ie56ooV2A/view?usp=drivesdk"
-              style="--d: 120ms; --cover: url('https://images.pexels.com/photos/256417/pexels-photo-256417.jpeg')"
+              style="
+                --d: 120ms;
+                --cover: url(&quot;https://images.pexels.com/photos/256417/pexels-photo-256417.jpeg&quot;);
+              "
             >
-              <span class="pcard__top"><i class="fa-solid fa-spell-check"></i><em data-count-for="english">3</em></span>
+              <span class="pcard__top"
+                ><i class="fa-solid fa-spell-check"></i
+                ><em data-count-for="english">3</em></span
+              >
               <span class="pcard__body">
                 <strong>English</strong>
                 <small>Unit 1, Unit 2 &amp; Unit 3 projects</small>
-                <span class="pcard__go">Open <i class="fa-solid fa-arrow-right"></i></span>
+                <span class="pcard__go"
+                  >Open <i class="fa-solid fa-arrow-right"></i
+                ></span>
               </span>
             </button>
 
-            <button class="pcard card reveal" type="button" data-open="tahfidz" style="--d: 160ms; --cover: url('https://images.pexels.com/photos/12278950/pexels-photo-12278950.jpeg')">
-              <span class="pcard__top"><i class="fa-solid fa-book-quran"></i><em data-count-for="tahfidz">0</em></span>
+            <button
+              class="pcard card reveal"
+              type="button"
+              data-open="tahfidz"
+              style="
+                --d: 160ms;
+                --cover: url(&quot;https://images.pexels.com/photos/12278950/pexels-photo-12278950.jpeg&quot;);
+              "
+            >
+              <span class="pcard__top"
+                ><i class="fa-solid fa-book-quran"></i
+                ><em data-count-for="tahfidz">0</em></span
+              >
               <span class="pcard__body">
                 <strong>Tahfidz</strong>
                 <small>Tasmi', posters &amp; tahajji</small>
-                <span class="pcard__go">Open <i class="fa-solid fa-arrow-right"></i></span>
+                <span class="pcard__go"
+                  >Open <i class="fa-solid fa-arrow-right"></i
+                ></span>
               </span>
             </button>
 
-            <button class="pcard card reveal" type="button" data-open="diniyyah" style="--d: 240ms; --cover: url('./galeri/diniyyah.avif')">
-              <span class="pcard__top"><i class="fa-solid fa-mosque"></i><em data-count-for="diniyyah">0</em></span>
+            <button
+              class="pcard card reveal"
+              type="button"
+              data-open="diniyyah"
+              style="
+                --d: 240ms;
+                --cover: url(&quot;./galeri/diniyyah.avif&quot;);
+              "
+            >
+              <span class="pcard__top"
+                ><i class="fa-solid fa-mosque"></i
+                ><em data-count-for="diniyyah">0</em></span
+              >
               <span class="pcard__body">
                 <strong>Diniyyah</strong>
                 <small>Aqidatuna, Fathul Aly, Nabiyyuna</small>
-                <span class="pcard__go">Open <i class="fa-solid fa-arrow-right"></i></span>
+                <span class="pcard__go"
+                  >Open <i class="fa-solid fa-arrow-right"></i
+                ></span>
               </span>
             </button>
           </div>
@@ -262,62 +373,147 @@
         <div class="container">
           <header class="section__head">
             <p class="kicker reveal">What I work with</p>
-            <h2 class="title reveal" style="--d: 60ms">My <span class="grad-red">Skills</span></h2>
+            <h2 class="title reveal" style="--d: 60ms">
+              My <span class="grad-red">Skills</span>
+            </h2>
           </header>
 
           <div class="skills">
             <article class="skill card reveal">
-              <div class="skill__icon"><img src="./galeri/html.png" alt="" /></div>
+              <div class="skill__icon">
+                <img src="./galeri/html.png" alt="" />
+              </div>
               <h3>HTML 5</h3>
-              <p>I've been learning HTML for quite a long time, and I think my skills are decent.</p>
-              <div class="meter"><div class="bar" style="--w: 80%"><span></span></div><b>80%</b></div>
-              <a class="more" href="https://id.wikipedia.org/wiki/HTML" target="_blank" rel="noopener noreferrer">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <p>
+                I've been learning HTML for quite a long time, and I think my
+                skills are decent.
+              </p>
+              <div class="meter">
+                <div class="bar" style="--w: 80%"><span></span></div>
+                <b>80%</b>
+              </div>
+              <a
+                class="more"
+                href="https://id.wikipedia.org/wiki/HTML"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Read more <i class="fa-solid fa-arrow-up-right-from-square"></i
+              ></a>
             </article>
 
             <article class="skill card reveal" style="--d: 80ms">
-              <div class="skill__icon"><img src="./galeri/css.png.png" alt="" /></div>
+              <div class="skill__icon">
+                <img src="./galeri/css.png.png" alt="" />
+              </div>
               <h3>CSS 3</h3>
-              <p>I've been learning CSS for quite a long time, and I think my skills are decent.</p>
-              <div class="meter"><div class="bar" style="--w: 80%"><span></span></div><b>80%</b></div>
-              <a class="more" href="https://id.wikipedia.org/wiki/Cascading_Style_Sheets" target="_blank" rel="noopener noreferrer">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <p>
+                I've been learning CSS for quite a long time, and I think my
+                skills are decent.
+              </p>
+              <div class="meter">
+                <div class="bar" style="--w: 80%"><span></span></div>
+                <b>80%</b>
+              </div>
+              <a
+                class="more"
+                href="https://id.wikipedia.org/wiki/Cascading_Style_Sheets"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Read more <i class="fa-solid fa-arrow-up-right-from-square"></i
+              ></a>
             </article>
 
             <article class="skill card reveal" style="--d: 160ms">
-              <div class="skill__icon"><img src="./galeri/python.jpg" alt="" /></div>
+              <div class="skill__icon">
+                <img src="./galeri/python.jpg" alt="" />
+              </div>
               <h3>Python</h3>
-              <p>I've been learning Python for a while and I'm still growing in it.</p>
-              <div class="meter"><div class="bar" style="--w: 30%"><span></span></div><b>30%</b></div>
-              <a class="more" href="https://id.wikipedia.org/wiki/Python_(bahasa_pemrograman)" target="_blank" rel="noopener noreferrer">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <p>
+                I've been learning Python for a while and I'm still growing in
+                it.
+              </p>
+              <div class="meter">
+                <div class="bar" style="--w: 30%"><span></span></div>
+                <b>30%</b>
+              </div>
+              <a
+                class="more"
+                href="https://id.wikipedia.org/wiki/Python_(bahasa_pemrograman)"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Read more <i class="fa-solid fa-arrow-up-right-from-square"></i
+              ></a>
             </article>
 
             <article class="skill card reveal">
-              <div class="skill__icon"><img src="./galeri/tailwind.jpg" alt="" /></div>
+              <div class="skill__icon">
+                <img src="./galeri/tailwind.jpg" alt="" />
+              </div>
               <h3>Tailwind CSS</h3>
-              <p>I've been learning Tailwind for quite a long time, and I think my skills are decent.</p>
-              <div class="meter"><div class="bar" style="--w: 60%"><span></span></div><b>60%</b></div>
-              <a class="more" href="https://id.wikipedia.org/wiki/Tailwind_CSS" target="_blank" rel="noopener noreferrer">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <p>
+                I've been learning Tailwind for quite a long time, and I think
+                my skills are decent.
+              </p>
+              <div class="meter">
+                <div class="bar" style="--w: 60%"><span></span></div>
+                <b>60%</b>
+              </div>
+              <a
+                class="more"
+                href="https://id.wikipedia.org/wiki/Tailwind_CSS"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Read more <i class="fa-solid fa-arrow-up-right-from-square"></i
+              ></a>
             </article>
 
             <article class="skill card reveal" style="--d: 80ms">
-              <div class="skill__icon"><img src="./galeri/database_postgeSQL.png" alt="" /></div>
+              <div class="skill__icon">
+                <img src="./galeri/database_postgeSQL.png" alt="" />
+              </div>
               <h3>Database · PostgreSQL</h3>
-              <p>Experience managing databases, writing SQL queries, and integrating them with Django applications.</p>
-              <div class="meter"><div class="bar" style="--w: 30%"><span></span></div><b>30%</b></div>
-              <a class="more" href="https://id.wikipedia.org/wiki/PostgreSQL" target="_blank" rel="noopener noreferrer">Read more <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <p>
+                Experience managing databases, writing SQL queries, and
+                integrating them with Django applications.
+              </p>
+              <div class="meter">
+                <div class="bar" style="--w: 30%"><span></span></div>
+                <b>30%</b>
+              </div>
+              <a
+                class="more"
+                href="https://id.wikipedia.org/wiki/PostgreSQL"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Read more <i class="fa-solid fa-arrow-up-right-from-square"></i
+              ></a>
             </article>
 
             <article class="skill card reveal" style="--d: 160ms">
-              <div class="skill__icon skill__icon--fa"><i class="fa-solid fa-mosque"></i></div>
+              <div class="skill__icon skill__icon--fa">
+                <i class="fa-solid fa-mosque"></i>
+              </div>
               <h3>Diniyyah</h3>
-              <p>A solid background in Aqidah, Fiqh, Sirah Nabawiyyah and Arabic — and I enjoy exploring classical Islamic texts.</p>
-              <div class="meter"><div class="bar" style="--w: 90%"><span></span></div><b>90%</b></div>
-              <button class="more" type="button" data-open="diniyyah">See my work <i class="fa-solid fa-arrow-right"></i></button>
+              <p>
+                A solid background in Aqidah, Fiqh, Sirah Nabawiyyah and Arabic
+                — and I enjoy exploring classical Islamic texts.
+              </p>
+              <div class="meter">
+                <div class="bar" style="--w: 90%"><span></span></div>
+                <b>90%</b>
+              </div>
+              <button class="more" type="button" data-open="diniyyah">
+                See my work <i class="fa-solid fa-arrow-right"></i>
+              </button>
             </article>
           </div>
 
           <div class="fun card reveal">
             <span class="fun__label">😴 Sleeping &amp; eating</span>
-            <div class="meter"><div class="bar" style="--w: 95%"><span></span></div><b>95%</b></div>
+            <div class="meter">
+              <div class="bar" style="--w: 95%"><span></span></div>
+              <b>95%</b>
+            </div>
           </div>
         </div>
       </section>
@@ -326,18 +522,61 @@
     <!-- ========== FOOTER / CONTACT ========== -->
     <footer class="footer" id="contact">
       <div class="container footer__inner">
-        <p class="ayah reveal" lang="ar" dir="rtl">“وَقُلْ رَبِّ زِدْنِي عِلْمًا”</p>
-        <h2 class="footer__name reveal" style="--d: 60ms">Abdullah<span>-b</span></h2>
-        <p class="footer__text reveal" style="--d: 120ms">
-          If you want to contact me further or just want to chat, you can reach me here.
+        <p class="ayah reveal" lang="ar" dir="rtl">
+          “وَقُلْ رَبِّ زِدْنِي عِلْمًا”
         </p>
-        <ul class="socials socials--center reveal" style="--d: 180ms" aria-label="Contact links">
-          <li><a href="https://www.instagram.com/_abdullahnh/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
-          <li><a href="https://www.youtube.com/@Abdullah-u8p7x" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
-          <li><a href="https://wa.me/6285729670353" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
-          <li><a href="https://github.com/abdullahnh2003-maker" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+        <h2 class="footer__name reveal" style="--d: 60ms">
+          Abdullah<span>-b</span>
+        </h2>
+        <p class="footer__text reveal" style="--d: 120ms">
+          If you want to contact me further or just want to chat, you can reach
+          me here.
+        </p>
+        <ul
+          class="socials socials--center reveal"
+          style="--d: 180ms"
+          aria-label="Contact links"
+        >
+          <li>
+            <a
+              href="https://www.instagram.com/_abdullahnh/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+          </li>
+          <li>
+            <a
+              href="https://www.youtube.com/@Abdullah-u8p7x"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              ><i class="fa-brands fa-youtube"></i
+            ></a>
+          </li>
+          <li>
+            <a
+              href="https://wa.me/6285729670353"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              ><i class="fa-brands fa-whatsapp"></i
+            ></a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/abdullahnh2003-maker"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              ><i class="fa-brands fa-github"></i
+            ></a>
+          </li>
         </ul>
-        <p class="copy">© <span id="year">2026</span> Abdullah. All rights reserved.</p>
+        <p class="copy">
+          © <span id="year">2026</span> Abdullah. All rights reserved.
+        </p>
       </div>
     </footer>
 
@@ -348,33 +587,62 @@
     <!-- ========== FLOATING PROJECT WINDOW ========== -->
     <div class="modal" id="modal" aria-hidden="true">
       <div class="modal__backdrop" data-close></div>
-      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div
+        class="modal__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
         <header class="modal__head">
           <div class="modal__title">
-            <span class="modal__icon" id="modalIcon"><i class="fa-solid fa-folder-open"></i></span>
+            <span class="modal__icon" id="modalIcon"
+              ><i class="fa-solid fa-folder-open"></i
+            ></span>
             <div>
               <h3 id="modalTitle">Projects</h3>
               <p id="modalSub"></p>
             </div>
           </div>
-          <button class="icon-btn" type="button" data-close aria-label="Close window">
+          <button
+            class="icon-btn"
+            type="button"
+            data-close
+            aria-label="Close window"
+          >
             <i class="fa-solid fa-xmark"></i>
           </button>
         </header>
 
-        <div class="modal__tabs" id="modalTabs" role="tablist" aria-label="Project categories"></div>
+        <div
+          class="modal__tabs"
+          id="modalTabs"
+          role="tablist"
+          aria-label="Project categories"
+        ></div>
 
         <div class="modal__tools">
           <label class="search">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" id="modalSearch" placeholder="Search projects…" autocomplete="off" />
+            <input
+              type="search"
+              id="modalSearch"
+              placeholder="Search projects…"
+              autocomplete="off"
+            />
           </label>
-          <div class="chips" id="modalChips" role="group" aria-label="Filter"></div>
+          <div
+            class="chips"
+            id="modalChips"
+            role="group"
+            aria-label="Filter"
+          ></div>
         </div>
 
         <div class="modal__body">
           <div class="items" id="modalGrid"></div>
-          <p class="empty" id="modalEmpty" hidden>No project matches your search.</p>
+          <p class="empty" id="modalEmpty" hidden>
+            No project matches your search.
+          </p>
         </div>
       </div>
     </div>

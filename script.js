@@ -472,3 +472,10 @@
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+const brandLogo = document.getElementById("brandLogo");
+if (brandLogo) {
+  brandLogo.addEventListener("error", () => {
+    brandLogo.style.display = "none";
+  });
+}
