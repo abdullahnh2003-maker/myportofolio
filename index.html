@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abdullah-b. — Portfolio</title>
+    <title data-i18n="pageTitle">Abdullah-b. — Portfolio</title>
     <link rel="icon" type="image/jpeg" href="./galeri/logo.jpeg" />
     <link rel="apple-touch-icon" href="./galeri/logo.jpeg" />
     <meta
       name="description"
+      data-i18n-attr="content:metaDesc"
       content="Portfolio of Abdullah, a front-end web developer from Bantul, Indonesia."
     />
     <meta name="theme-color" content="#07090f" />
@@ -24,20 +25,29 @@
     />
     <link rel="stylesheet" href="style.css" />
 
-    <!-- Set theme before first paint to avoid a flash -->
+    <!-- Set theme & language before first paint to avoid a flash -->
     <script>
       (function () {
         var d = document.documentElement;
         d.classList.add("js");
+
         var t = null;
         try {
           t = localStorage.getItem("theme");
         } catch (e) {}
-        if (!t)
+        if (!t) {
           t = matchMedia("(prefers-color-scheme: light)").matches
             ? "light"
             : "dark";
+        }
         d.setAttribute("data-theme", t);
+
+        var lang = "en";
+        try {
+          lang = localStorage.getItem("lang") || "en";
+        } catch (e) {}
+        d.setAttribute("lang", lang);
+        d.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
       })();
     </script>
   </head>
@@ -65,14 +75,57 @@
         </a>
 
         <nav class="nav__links" aria-label="Main">
-          <a href="#home" class="link">Home</a>
-          <a href="#about" class="link">About</a>
-          <a href="#projects" class="link">Projects</a>
-          <a href="#skills" class="link">Skills</a>
-          <a href="#contact" class="link">Contact</a>
+          <a href="#home" class="link" data-i18n="navHome">Home</a>
+          <a href="#about" class="link" data-i18n="navAbout">About</a>
+          <a href="#projects" class="link" data-i18n="navProjects">Projects</a>
+          <a href="#skills" class="link" data-i18n="navSkills">Skills</a>
+          <a href="#contact" class="link" data-i18n="navContact">Contact</a>
         </nav>
 
         <div class="nav__actions">
+          <!-- Language Switcher -->
+          <div class="lang-switch" role="group" aria-label="Language selector">
+            <button
+              class="lang-btn"
+              type="button"
+              data-lang="en"
+              aria-pressed="true"
+              title="English"
+            >
+              EN
+            </button>
+            <button
+              class="lang-btn"
+              type="button"
+              data-lang="id"
+              aria-pressed="false"
+              title="Bahasa Indonesia"
+            >
+              ID
+            </button>
+            <button
+              class="lang-btn"
+              type="button"
+              data-lang="ar"
+              aria-pressed="false"
+              title="العربية"
+            >
+              AR
+            </button>
+          </div>
+
+          <!-- Nasyid / Audio Quick Toggle -->
+          <button
+            class="icon-btn audio-toggle"
+            id="nasyidToggle"
+            type="button"
+            aria-label="Play or pause nasyid"
+            aria-pressed="false"
+            title="Play / Pause Nasyid"
+          >
+            <i class="fa-solid fa-music"></i>
+          </button>
+
           <button
             class="icon-btn"
             id="themeToggle"
@@ -83,6 +136,7 @@
             <i class="fa-solid fa-sun i-sun"></i>
             <i class="fa-solid fa-moon i-moon"></i>
           </button>
+
           <button
             class="icon-btn burger"
             id="burger"
@@ -97,13 +151,62 @@
       </div>
 
       <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
-        <a href="#home" class="link">Home</a>
-        <a href="#about" class="link">About</a>
-        <a href="#projects" class="link">Projects</a>
-        <a href="#skills" class="link">Skills</a>
-        <a href="#contact" class="link">Contact</a>
+        <a href="#home" class="link" data-i18n="navHome">Home</a>
+        <a href="#about" class="link" data-i18n="navAbout">About</a>
+        <a href="#projects" class="link" data-i18n="navProjects">Projects</a>
+        <a href="#skills" class="link" data-i18n="navSkills">Skills</a>
+        <a href="#contact" class="link" data-i18n="navContact">Contact</a>
       </nav>
     </header>
+
+    <!-- ========== NASAYID / AUDIO PLAYER BAR ========== -->
+    <aside class="nasyid-bar" id="nasyidPlayer" aria-label="Nasyid player">
+      <div class="container nasyid-bar__inner">
+        <button
+          class="nasyid-bar__btn"
+          id="nasyidPlayBtn"
+          type="button"
+          aria-label="Play"
+        >
+          <i class="fa-solid fa-play" id="nasyidPlayIcon"></i>
+        </button>
+
+        <div class="nasyid-bar__info">
+          <span class="nasyid-bar__badge" data-i18n="nasyidLabel">Nasyid</span>
+          <strong id="nasyidTitle">Nasyid 1 — Ya Adzim</strong>
+        </div>
+
+        <label class="sr-only" for="nasyidSelect">Choose nasyid</label>
+        <select id="nasyidSelect" class="nasyid-bar__select">
+          <option value="./audio/nasyid-1.mp3">Nasyid 1 — Ya Adzim</option>
+          <option value="./audio/nasyid-2.mp3">Nasyid 2 — Thola'al Badru</option>
+          <option value="./audio/nasyid-3.mp3">Nasyid 3 — Maher Zain Style</option>
+        </select>
+
+        <button
+          class="icon-btn nasyid-bar__mute"
+          id="nasyidMuteBtn"
+          type="button"
+          aria-label="Mute audio"
+          aria-pressed="false"
+          title="Mute / Unmute"
+        >
+          <i class="fa-solid fa-volume-high" id="nasyidVolIcon"></i>
+        </button>
+
+        <input
+          type="range"
+          id="nasyidVolume"
+          class="nasyid-bar__vol"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.7"
+          aria-label="Volume"
+        />
+      </div>
+      <audio id="nasyidAudio" preload="none" loop></audio>
+    </aside>
 
     <main>
       <!-- ========== HERO ========== -->
@@ -111,23 +214,29 @@
         <div class="container hero__grid">
           <div class="hero__text">
             <p class="eyebrow reveal">
-              <span class="pulse"></span> Front-end Web Developer · Indonesia
+              <span class="pulse"></span>
+              <span data-i18n="heroEyebrow">
+                Front-end Web Developer · Indonesia
+              </span>
             </p>
             <h1 class="hero__title reveal" style="--d: 80ms">
-              Hello, I'm<br />
+              <span data-i18n="heroGreeting">Hello, I'm</span><br />
               <span class="grad" id="typed" aria-live="off"></span
               ><span class="caret" aria-hidden="true"></span>
             </h1>
-            <p class="hero__lead reveal" style="--d: 160ms">
+            <p class="hero__lead reveal" style="--d: 160ms" data-i18n="heroLead">
               A <strong>programmer</strong> who loves creating beautiful, modern
               and interactive websites.
             </p>
 
             <div class="hero__cta reveal" style="--d: 240ms">
               <a href="#projects" class="btn btn--primary">
-                View Projects <i class="fa-solid fa-arrow-right"></i>
+                <span data-i18n="ctaProjects">View Projects</span>
+                <i class="fa-solid fa-arrow-right"></i>
               </a>
-              <a href="#skills" class="btn btn--ghost">My Skills</a>
+              <a href="#skills" class="btn btn--ghost" data-i18n="ctaSkills">
+                My Skills
+              </a>
             </div>
 
             <ul
@@ -208,15 +317,16 @@
           </div>
 
           <div class="about__text">
-            <p class="kicker reveal">Get to know me</p>
+            <p class="kicker reveal" data-i18n="aboutKicker">Get to know me</p>
             <h2 class="title reveal" style="--d: 60ms">
-              About <span class="grad-red">Me</span>
+              <span data-i18n="aboutTitlePrefix">About</span>
+              <span class="grad-red" data-i18n="aboutTitleAccent">Me</span>
             </h2>
-            <p class="reveal" style="--d: 120ms">
+            <p class="reveal" style="--d: 120ms" data-i18n="aboutP1">
               My name is <strong>Abdullah</strong>, I am Indonesian. I was born
               in Bantul on 05 March 2010.
             </p>
-            <p class="reveal" style="--d: 180ms">
+            <p class="reveal" style="--d: 180ms" data-i18n="aboutP2">
               I am a front-end web developer. I can make websites more
               interactive with animation. I have learned HTML and CSS, and I use
               Visual Studio Code as my source code editor.
@@ -225,15 +335,15 @@
             <div class="stats reveal" style="--d: 240ms">
               <div class="stat card">
                 <strong data-count="28" data-total-projects>0</strong>
-                <span>Projects</span>
+                <span data-i18n="statProjects">Projects</span>
               </div>
               <div class="stat card">
                 <strong data-count="5">0</strong>
-                <span>Categories</span>
+                <span data-i18n="statCategories">Categories</span>
               </div>
               <div class="stat card">
                 <strong data-count="6">0</strong>
-                <span>Technologies</span>
+                <span data-i18n="statTech">Technologies</span>
               </div>
             </div>
           </div>
@@ -244,11 +354,16 @@
       <section id="projects" class="section">
         <div class="container">
           <header class="section__head">
-            <p class="kicker reveal">Selected work</p>
+            <p class="kicker reveal" data-i18n="projectsKicker">
+              Selected work
+            </p>
             <h2 class="title reveal" style="--d: 60ms">
-              My <span class="grad-red">Projects</span>
+              <span data-i18n="projectsTitlePrefix">My</span>
+              <span class="grad-red" data-i18n="projectsTitleAccent"
+                >Projects</span
+              >
             </h2>
-            <p class="section__sub reveal" style="--d: 120ms">
+            <p class="section__sub reveal" style="--d: 120ms" data-i18n="projectsSub">
               Pick a category — the projects open in a floating window, so you
               never leave this page.
             </p>
@@ -266,11 +381,12 @@
                 ><em data-count-for="it">0</em></span
               >
               <span class="pcard__body">
-                <strong>IT Project</strong>
-                <small>Websites, Python &amp; Django work</small>
-                <span class="pcard__go"
-                  >Open <i class="fa-solid fa-arrow-right"></i
-                ></span>
+                <strong data-i18n="catItTitle">IT Project</strong>
+                <small data-i18n="catItDesc">Websites, Python &amp; Django work</small>
+                <span class="pcard__go">
+                  <span data-i18n="openBtn">Open</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
               </span>
             </button>
 
@@ -288,11 +404,12 @@
                 ><em data-count-for="arab">0</em></span
               >
               <span class="pcard__body">
-                <strong>Bahasa Arab</strong>
-                <small>Arabic vlog projects</small>
-                <span class="pcard__go"
-                  >Open <i class="fa-solid fa-arrow-right"></i
-                ></span>
+                <strong data-i18n="catArabTitle">Bahasa Arab</strong>
+                <small data-i18n="catArabDesc">Arabic vlog projects</small>
+                <span class="pcard__go">
+                  <span data-i18n="openBtn">Open</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
               </span>
             </button>
 
@@ -313,11 +430,12 @@
                 ><em data-count-for="english">3</em></span
               >
               <span class="pcard__body">
-                <strong>English</strong>
-                <small>Unit 1, Unit 2 &amp; Unit 3 projects</small>
-                <span class="pcard__go"
-                  >Open <i class="fa-solid fa-arrow-right"></i
-                ></span>
+                <strong data-i18n="catEngTitle">English</strong>
+                <small data-i18n="catEngDesc">Unit 1, Unit 2 &amp; Unit 3 projects</small>
+                <span class="pcard__go">
+                  <span data-i18n="openBtn">Open</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
               </span>
             </button>
 
@@ -335,11 +453,12 @@
                 ><em data-count-for="tahfidz">0</em></span
               >
               <span class="pcard__body">
-                <strong>Tahfidz</strong>
-                <small>Tasmi', posters &amp; tahajji</small>
-                <span class="pcard__go"
-                  >Open <i class="fa-solid fa-arrow-right"></i
-                ></span>
+                <strong data-i18n="catTahfidzTitle">Tahfidz</strong>
+                <small data-i18n="catTahfidzDesc">Tasmi', posters &amp; tahajji</small>
+                <span class="pcard__go">
+                  <span data-i18n="openBtn">Open</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
               </span>
             </button>
 
@@ -357,11 +476,12 @@
                 ><em data-count-for="diniyyah">0</em></span
               >
               <span class="pcard__body">
-                <strong>Diniyyah</strong>
-                <small>Aqidatuna, Fathul Aly, Nabiyyuna</small>
-                <span class="pcard__go"
-                  >Open <i class="fa-solid fa-arrow-right"></i
-                ></span>
+                <strong data-i18n="catDiniyyahTitle">Diniyyah</strong>
+                <small data-i18n="catDiniyyahDesc">Aqidatuna, Fathul Aly, Nabiyyuna</small>
+                <span class="pcard__go">
+                  <span data-i18n="openBtn">Open</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </span>
               </span>
             </button>
           </div>
@@ -372,9 +492,12 @@
       <section id="skills" class="section">
         <div class="container">
           <header class="section__head">
-            <p class="kicker reveal">What I work with</p>
+            <p class="kicker reveal" data-i18n="skillsKicker">
+              What I work with
+            </p>
             <h2 class="title reveal" style="--d: 60ms">
-              My <span class="grad-red">Skills</span>
+              <span data-i18n="skillsTitlePrefix">My</span>
+              <span class="grad-red" data-i18n="skillsTitleAccent">Skills</span>
             </h2>
           </header>
 
@@ -384,7 +507,7 @@
                 <img src="./galeri/html.png" alt="" />
               </div>
               <h3>HTML 5</h3>
-              <p>
+              <p data-i18n="skillHtml">
                 I've been learning HTML for quite a long time, and I think my
                 skills are decent.
               </p>
@@ -397,8 +520,10 @@
                 href="https://id.wikipedia.org/wiki/HTML"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Read more <i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
+              >
+                <span data-i18n="readMore">Read more</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
             </article>
 
             <article class="skill card reveal" style="--d: 80ms">
@@ -406,7 +531,7 @@
                 <img src="./galeri/css.png.png" alt="" />
               </div>
               <h3>CSS 3</h3>
-              <p>
+              <p data-i18n="skillCss">
                 I've been learning CSS for quite a long time, and I think my
                 skills are decent.
               </p>
@@ -419,8 +544,10 @@
                 href="https://id.wikipedia.org/wiki/Cascading_Style_Sheets"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Read more <i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
+              >
+                <span data-i18n="readMore">Read more</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
             </article>
 
             <article class="skill card reveal" style="--d: 160ms">
@@ -428,7 +555,7 @@
                 <img src="./galeri/python.jpg" alt="" />
               </div>
               <h3>Python</h3>
-              <p>
+              <p data-i18n="skillPython">
                 I've been learning Python for a while and I'm still growing in
                 it.
               </p>
@@ -441,8 +568,10 @@
                 href="https://id.wikipedia.org/wiki/Python_(bahasa_pemrograman)"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Read more <i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
+              >
+                <span data-i18n="readMore">Read more</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
             </article>
 
             <article class="skill card reveal">
@@ -450,7 +579,7 @@
                 <img src="./galeri/tailwind.jpg" alt="" />
               </div>
               <h3>Tailwind CSS</h3>
-              <p>
+              <p data-i18n="skillTailwind">
                 I've been learning Tailwind for quite a long time, and I think
                 my skills are decent.
               </p>
@@ -463,8 +592,10 @@
                 href="https://id.wikipedia.org/wiki/Tailwind_CSS"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Read more <i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
+              >
+                <span data-i18n="readMore">Read more</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
             </article>
 
             <article class="skill card reveal" style="--d: 80ms">
@@ -472,7 +603,7 @@
                 <img src="./galeri/database_postgeSQL.png" alt="" />
               </div>
               <h3>Database · PostgreSQL</h3>
-              <p>
+              <p data-i18n="skillDb">
                 Experience managing databases, writing SQL queries, and
                 integrating them with Django applications.
               </p>
@@ -485,8 +616,10 @@
                 href="https://id.wikipedia.org/wiki/PostgreSQL"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Read more <i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
+              >
+                <span data-i18n="readMore">Read more</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
             </article>
 
             <article class="skill card reveal" style="--d: 160ms">
@@ -494,7 +627,7 @@
                 <i class="fa-solid fa-mosque"></i>
               </div>
               <h3>Diniyyah</h3>
-              <p>
+              <p data-i18n="skillDiniyyah">
                 A solid background in Aqidah, Fiqh, Sirah Nabawiyyah and Arabic
                 — and I enjoy exploring classical Islamic texts.
               </p>
@@ -503,13 +636,16 @@
                 <b>90%</b>
               </div>
               <button class="more" type="button" data-open="diniyyah">
-                See my work <i class="fa-solid fa-arrow-right"></i>
+                <span data-i18n="seeWork">See my work</span>
+                <i class="fa-solid fa-arrow-right"></i>
               </button>
             </article>
           </div>
 
           <div class="fun card reveal">
-            <span class="fun__label">😴 Sleeping &amp; eating</span>
+            <span class="fun__label" data-i18n="funLabel"
+              >😴 Sleeping &amp; eating</span
+            >
             <div class="meter">
               <div class="bar" style="--w: 95%"><span></span></div>
               <b>95%</b>
@@ -528,7 +664,7 @@
         <h2 class="footer__name reveal" style="--d: 60ms">
           Abdullah<span>-b</span>
         </h2>
-        <p class="footer__text reveal" style="--d: 120ms">
+        <p class="footer__text reveal" style="--d: 120ms" data-i18n="footerText">
           If you want to contact me further or just want to chat, you can reach
           me here.
         </p>
@@ -575,7 +711,8 @@
           </li>
         </ul>
         <p class="copy">
-          © <span id="year">2026</span> Abdullah. All rights reserved.
+          © <span id="year">2026</span> Abdullah.
+          <span data-i18n="rights">All rights reserved.</span>
         </p>
       </div>
     </footer>
@@ -599,7 +736,7 @@
               ><i class="fa-solid fa-folder-open"></i
             ></span>
             <div>
-              <h3 id="modalTitle">Projects</h3>
+              <h3 id="modalTitle" data-i18n="modalProjects">Projects</h3>
               <p id="modalSub"></p>
             </div>
           </div>
@@ -626,6 +763,7 @@
             <input
               type="search"
               id="modalSearch"
+              data-i18n-attr="placeholder:searchPlaceholder"
               placeholder="Search projects…"
               autocomplete="off"
             />
@@ -640,7 +778,7 @@
 
         <div class="modal__body">
           <div class="items" id="modalGrid"></div>
-          <p class="empty" id="modalEmpty" hidden>
+          <p class="empty" id="modalEmpty" hidden data-i18n="noMatch">
             No project matches your search.
           </p>
         </div>
