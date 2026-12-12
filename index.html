@@ -64,14 +64,14 @@
     <!-- ========== NAV ========== -->
     <header class="nav" id="nav">
       <div class="container nav__inner">
-        <a href="#home" class="logo logo--brand" aria-label="Abdullah-b — home">
+        <a href="#home" class="logo logo--brand" aria-label="Dulls — home">
           <img
             src="./galeri/logo.jpeg"
             alt="Abdullah-b. logo"
             class="logo__img"
             id="brandLogo"
           />
-          <span>Abdullah<span>-b.</span></span>
+          <span>Dulls</span>
         </a>
 
         <nav class="nav__links" aria-label="Main">
@@ -84,7 +84,7 @@
 
         <div class="nav__actions">
           <!-- Language Switcher -->
-          <div class="lang-switch" role="group" aria-label="Language selector">
+          <div class="lang-switch mobile-hide" role="group" aria-label="Language selector">
             <button
               class="lang-btn"
               type="button"
@@ -116,7 +116,7 @@
 
           <!-- Nasyid / Audio Quick Toggle -->
           <button
-            class="icon-btn audio-toggle"
+            class="icon-btn audio-toggle mobile-hide"
             id="nasyidToggle"
             type="button"
             aria-label="Play or pause nasyid"
@@ -156,56 +156,67 @@
         <a href="#projects" class="link" data-i18n="navProjects">Projects</a>
         <a href="#skills" class="link" data-i18n="navSkills">Skills</a>
         <a href="#contact" class="link" data-i18n="navContact">Contact</a>
+
+        <div class="mobile-nav__extras">
+          <div class="lang-switch" role="group" aria-label="Language selector">
+            <button class="lang-btn" type="button" data-lang="en" aria-pressed="true" title="English">EN</button>
+            <button class="lang-btn" type="button" data-lang="id" aria-pressed="false" title="Bahasa Indonesia">ID</button>
+            <button class="lang-btn" type="button" data-lang="ar" aria-pressed="false" title="العربية">AR</button>
+          </div>
+          <button
+            class="icon-btn audio-toggle"
+            id="nasyidToggleMobile"
+            type="button"
+            aria-label="Play or pause nasyid"
+            aria-pressed="false"
+            title="Play / Pause Nasyid"
+          >
+            <i class="fa-solid fa-music"></i>
+          </button>
+        </div>
       </nav>
     </header>
 
-    <!-- ========== NASAYID / AUDIO PLAYER BAR ========== -->
-    <aside class="nasyid-bar" id="nasyidPlayer" aria-label="Nasyid player">
-      <div class="container nasyid-bar__inner">
-        <button
-          class="nasyid-bar__btn"
-          id="nasyidPlayBtn"
-          type="button"
-          aria-label="Play"
-        >
-          <i class="fa-solid fa-play" id="nasyidPlayIcon"></i>
+    <!-- ========== AUDIO / MEDIA PLAYER BAR ========== -->
+    <aside class="audio-bar" id="audioPlayerBar" aria-label="Background media player">
+      <div class="container audio-bar__inner">
+        <button class="audio-bar__play" id="mediaPlayBtn" type="button" aria-label="Play">
+          <i class="fa-solid fa-play" id="mediaPlayIcon"></i>
         </button>
 
-        <div class="nasyid-bar__info">
-          <span class="nasyid-bar__badge" data-i18n="nasyidLabel">Nasyid</span>
-          <strong id="nasyidTitle">Nasyid 1 — Ya Adzim</strong>
+        <div class="audio-bar__meta">
+          <span class="audio-bar__tag" id="mediaCategoryBadge">Nasyid</span>
+          <strong id="mediaTrackTitle">Nasyid 1</strong>
         </div>
 
-        <label class="sr-only" for="nasyidSelect">Choose nasyid</label>
-        <select id="nasyidSelect" class="nasyid-bar__select">
-          <option value="./audio/nasyid-1.mp3">Nasyid 1 — Ya Adzim</option>
-          <option value="./audio/nasyid-2.mp3">Nasyid 2 — Thola'al Badru</option>
-          <option value="./audio/nasyid-3.mp3">Nasyid 3 — Maher Zain Style</option>
-        </select>
-
         <button
-          class="icon-btn nasyid-bar__mute"
-          id="nasyidMuteBtn"
+          class="icon-btn audio-bar__expand"
+          id="playerExpand"
           type="button"
-          aria-label="Mute audio"
-          aria-pressed="false"
-          title="Mute / Unmute"
+          aria-expanded="false"
+          aria-controls="playerPanel"
+          aria-label="Buka pengaturan player"
+          title="Pilih nasyid / murottal"
         >
-          <i class="fa-solid fa-volume-high" id="nasyidVolIcon"></i>
+          <i class="fa-solid fa-chevron-down"></i>
         </button>
-
-        <input
-          type="range"
-          id="nasyidVolume"
-          class="nasyid-bar__vol"
-          min="0"
-          max="1"
-          step="0.05"
-          value="0.7"
-          aria-label="Volume"
-        />
       </div>
-      <audio id="nasyidAudio" preload="none" loop></audio>
+
+      <div class="audio-bar__panel" id="playerPanel">
+        <div class="container audio-bar__panel-inner">
+          <div class="audio-bar__row">
+            <div class="audio-bar__cats" role="group" aria-label="Kategori">
+              <button class="cat-pill is-active" type="button" data-cat="nasyid">Nasyid</button>
+              <button class="cat-pill" type="button" data-cat="murottal">Murottal</button>
+            </div>
+            <label class="sr-only" for="mediaTrackSelect">Pilih trek</label>
+            <select id="mediaTrackSelect" class="audio-bar__select"></select>
+          </div>
+          <div class="audio-bar__video">
+            <div id="ytPlayerMount"></div>
+          </div>
+        </div>
+      </div>
     </aside>
 
     <main>

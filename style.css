@@ -406,92 +406,8 @@ ul {
   display: flex;
 }
 
-/* ---------- Nasyid Player Bar ---------- */
-.nasyid-bar {
-  position: sticky;
-  top: 68px;
-  z-index: 40;
-  background: color-mix(in srgb, var(--panel) 84%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-
-.nasyid-bar__inner {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-block: 8px;
-  flex-wrap: wrap;
-}
-
-.nasyid-bar__btn {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  color: #fff;
-  flex-shrink: 0;
-  transition: transform 0.25s var(--ease);
-}
-
-[data-theme="dark"] .nasyid-bar__btn {
-  color: #07090f;
-}
-
-.nasyid-bar__btn:hover {
-  transform: scale(1.06);
-}
-
-.nasyid-bar__info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  flex: 1 1 180px;
-}
-
-.nasyid-bar__badge {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--primary);
-  flex-shrink: 0;
-}
-
-.nasyid-bar__info strong {
-  font-size: 0.86rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.nasyid-bar__select {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 6px 10px;
-  font-size: 0.82rem;
-  max-width: 240px;
-}
-
-.nasyid-bar__mute {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-}
-
-.nasyid-bar__vol {
-  width: 84px;
-  accent-color: var(--primary);
-  cursor: pointer;
+.mobile-nav__extras {
+  display: none;
 }
 
 /* ---------- Shared bits ---------- */
@@ -1321,13 +1237,185 @@ ul {
   color: var(--muted);
 }
 
+/* ========== AUDIO / MEDIA PLAYER BAR ========== */
+.audio-bar {
+  position: sticky;
+  top: 68px;
+  margin-top: 68px;
+  z-index: 40;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.audio-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-block: 0.5rem;
+}
+
+.audio-bar__play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #fff;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease);
+}
+
+[data-theme="dark"] .audio-bar__play {
+  color: #07090f;
+}
+
+.audio-bar__play:hover {
+  transform: scale(1.05);
+}
+
+.audio-bar__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.audio-bar__tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+#mediaTrackTitle {
+  font-size: 0.88rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.audio-bar__expand {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.audio-bar__expand i {
+  transition: transform 0.3s var(--ease);
+}
+
+.audio-bar__expand[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+/* Panel: collapsed by default (video keeps playing as audio) */
+.audio-bar__panel {
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: max-height 0.35s var(--ease), visibility 0s linear 0.35s;
+}
+
+.audio-bar__panel.open {
+  max-height: calc(100svh - 68px - 56px - 12px);
+  overflow-y: auto;
+  visibility: visible;
+  transition: max-height 0.35s var(--ease), visibility 0s;
+}
+
+.audio-bar__panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding-bottom: 0.9rem;
+}
+
+.audio-bar__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.audio-bar__cats {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--surface);
+  padding: 0.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.cat-pill {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+
+.cat-pill.is-active {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.audio-bar__select {
+  flex: 1 1 160px;
+  min-width: 0;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.audio-bar__video {
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+.audio-bar__video iframe,
+.audio-bar__video #ytPlayerMount {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
-  .nav__links {
-    display: none;
+  .nav__links,
+  .mobile-hide {
+    display: none !important;
   }
   .burger {
     display: grid;
+  }
+  .mobile-nav__extras {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
   }
   .hero__grid,
   .about {
@@ -1336,12 +1424,36 @@ ul {
   .hero__visual {
     order: -1;
   }
-  .nasyid-bar__vol {
-    display: none;
-  }
 }
 
 @media (max-width: 520px) {
+  .logo {
+    font-size: 1.2rem;
+  }
+  .nav__inner {
+    height: 60px;
+  }
+  .audio-bar {
+    top: 60px;
+    margin-top: 60px;
+  }
+  .audio-bar__panel.open {
+    max-height: calc(100svh - 60px - 56px - 12px);
+  }
+  .audio-bar__video {
+    max-width: none;
+  }
+  .audio-bar__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .audio-bar__cats {
+    justify-content: stretch;
+  }
+  .cat-pill {
+    flex: 1;
+    text-align: center;
+  }
   .lang-btn {
     padding: 5px 6px;
     font-size: 0.7rem;

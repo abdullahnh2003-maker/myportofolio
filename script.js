@@ -1,6 +1,6 @@
 /* ==========================================================
    Abdullah-b. — Portfolio · script.js
-   Theme toggle · language switcher (EN/ID/AR) · nasyid player
+   Theme toggle · language switcher (EN/ID/AR) · nasyid & murottal player
    Typing effect · reveal on scroll · floating project window
    ========================================================== */
 (() => {
@@ -20,37 +20,20 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ==========================================================
-     NASAYID / AUDIO TRACKS — edit title & src here
+     NASYID & MUROTTAL TRACKS (YouTube) — edit title & ytId here
+     ytId = kode setelah /embed/ pada link YouTube
      ========================================================== */
-  const NASYID_TRACKS = [
-    {
-      id: "nasyid-1",
-      title: {
-        en: "Nasyid 1 — Ya Adzim",
-        id: "Nasyid 1 — Ya Adzim",
-        ar: "نشيد ١ — يا عظيم",
-      },
-      src: "./audio/nasyid-1.mp3",
-    },
-    {
-      id: "nasyid-2",
-      title: {
-        en: "Nasyid 2 — Thola'al Badru",
-        id: "Nasyid 2 — Thola'al Badru",
-        ar: "نشيد ٢ — طلع البدر علينا",
-      },
-      src: "./audio/nasyid-2.mp3",
-    },
-    {
-      id: "nasyid-3",
-      title: {
-        en: "Nasyid 3 — Peaceful Journey",
-        id: "Nasyid 3 — Peaceful Journey",
-        ar: "نشيد ٣ — رحلة السلام",
-      },
-      src: "./audio/nasyid-3.mp3",
-    },
-  ];
+  const MEDIA_TRACKS = {
+    nasyid: [
+      { id: "nasyid-1", ytId: "zdVry-xgAxg", title: { en: "Nasyid 1", id: "Nasyid 1", ar: "نشيد ١" } },
+      { id: "nasyid-2", ytId: "rzs48ktTn1Q", title: { en: "Nasyid 2", id: "Nasyid 2", ar: "نشيد ٢" } },
+    ],
+    murottal: [
+      { id: "murottal-1", ytId: "RdJ-qW1eJSc", title: { en: "Murottal 1", id: "Murottal 1", ar: "تلاوة ١" } },
+      { id: "murottal-2", ytId: "QMdiQn69mWw", title: { en: "Murottal 2", id: "Murottal 2", ar: "تلاوة ٢" } },
+      { id: "murottal-3", ytId: "VsaigRdKVro", title: { en: "Murottal 3", id: "Murottal 3", ar: "تلاوة ٣" } },
+    ],
+  };
 
   /* ==========================================================
      TRANSLATIONS (EN / ID / AR)
@@ -64,7 +47,8 @@
       navProjects: "Projects",
       navSkills: "Skills",
       navContact: "Contact",
-      nasyidLabel: "Nasyid",
+      catBadgeNasyid: "Nasyid",
+      catBadgeMurottal: "Murottal",
       heroEyebrow: "Front-end Web Developer · Indonesia",
       heroGreeting: "Hello, I'm",
       heroLead: 'A <strong>programmer</strong> who loves creating beautiful, modern and interactive websites.',
@@ -122,7 +106,8 @@
       navProjects: "Proyek",
       navSkills: "Keahlian",
       navContact: "Kontak",
-      nasyidLabel: "Nasyid",
+      catBadgeNasyid: "Nasyid",
+      catBadgeMurottal: "Murottal",
       heroEyebrow: "Pengembang Web Front-end · Indonesia",
       heroGreeting: "Halo, saya",
       heroLead: "Seorang <strong>programmer</strong> yang suka membuat website indah, modern, dan interaktif.",
@@ -180,7 +165,8 @@
       navProjects: "المشاريع",
       navSkills: "المهارات",
       navContact: "تواصل معي",
-      nasyidLabel: "نشيد",
+      catBadgeNasyid: "نشيد",
+      catBadgeMurottal: "تلاوة",
       heroEyebrow: "مطور واجهات أمامية · إندونيسيا",
       heroGreeting: "مرحباً، أنا",
       heroLead: "<strong>مبرمج</strong> يحب بناء مواقع ويب جميلة وعصرية وتفاعلية.",
@@ -233,8 +219,7 @@
   };
 
   /* ==========================================================
-     PROJECT DATA — edit / add your projects here
-     type: web | code | video | doc | file
+     PROJECT DATA
      ========================================================== */
   const drive = (id) => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
   const driveShare = (id) => `https://drive.google.com/file/d/${id}/view?usp=drivesdk`;
@@ -351,6 +336,109 @@
   const byId = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));
 
   /* ==========================================================
+     MEDIA PLAYER (NASYID & MUROTTAL) — YouTube IFrame API
+     ========================================================== */
+  const playBtn = $("#mediaPlayBtn");
+  const playIcon = $("#mediaPlayIcon");
+  const quickToggles = $$(".audio-toggle");
+  const badgeEl = $("#mediaCategoryBadge");
+  const trackTitleEl = $("#mediaTrackTitle");
+  const trackSelect = $("#mediaTrackSelect");
+  const catPills = $$(".cat-pill");
+  const expandBtn = $("#playerExpand");
+  const panel = $("#playerPanel");
+
+  let activeCat = "nasyid";
+  let activeIdx = 0;
+  let yt = null;
+  let ytReady = false;
+  let ytPlaying = false;
+  let wantPlay = false;
+
+  const trackList = () => MEDIA_TRACKS[activeCat] || MEDIA_TRACKS.nasyid;
+  const currentTrack = () => trackList()[activeIdx] || trackList()[0];
+
+  function getCategoryBadgeText(cat, lang) {
+    const dict = I18N[lang] || I18N.en;
+    return cat === "murottal" ? dict.catBadgeMurottal : dict.catBadgeNasyid;
+  }
+
+  function syncPlayerUI(lang = currentLang) {
+    const track = currentTrack();
+    if (playIcon) playIcon.className = ytPlaying ? "fa-solid fa-pause" : "fa-solid fa-play";
+    playBtn?.setAttribute("aria-label", ytPlaying ? "Pause" : "Play");
+    quickToggles.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(ytPlaying));
+      btn.classList.toggle("is-playing", ytPlaying);
+    });
+    if (badgeEl) badgeEl.textContent = getCategoryBadgeText(activeCat, lang);
+    if (trackTitleEl && track) trackTitleEl.textContent = track.title[lang] || track.title.en;
+  }
+
+  function renderTrackSelect() {
+    catPills.forEach((pill) => pill.classList.toggle("is-active", pill.dataset.cat === activeCat));
+    if (!trackSelect) return;
+    trackSelect.innerHTML = trackList()
+      .map(
+        (t, i) =>
+          `<option value="${i}" ${i === activeIdx ? "selected" : ""}>${esc(t.title[currentLang] || t.title.en)}</option>`
+      )
+      .join("");
+  }
+
+  function loadTrack(autoplay) {
+    if (!ytReady) {
+      wantPlay = autoplay;
+      return;
+    }
+    const id = currentTrack().ytId;
+    if (autoplay) yt.loadVideoById(id);
+    else yt.cueVideoById(id);
+  }
+
+  function selectTrack(cat, idx, autoplay) {
+    activeCat = MEDIA_TRACKS[cat] ? cat : "nasyid";
+    activeIdx = idx;
+    renderTrackSelect();
+    syncPlayerUI();
+    loadTrack(autoplay);
+  }
+
+  function nextTrack() {
+    selectTrack(activeCat, (activeIdx + 1) % trackList().length, true);
+  }
+
+  function initYt() {
+    yt = new YT.Player("ytPlayerMount", {
+      width: "100%",
+      height: "100%",
+      videoId: currentTrack().ytId,
+      playerVars: { playsinline: 1, rel: 0 },
+      events: {
+        onReady: () => {
+          ytReady = true;
+          if (wantPlay) yt.playVideo();
+        },
+        onStateChange: (e) => {
+          ytPlaying = e.data === 1;
+          if (e.data === 0) nextTrack();
+          syncPlayerUI();
+        },
+      },
+    });
+  }
+
+  if (window.YT && window.YT.Player) {
+    initYt();
+  } else {
+    window.onYouTubeIframeAPIReady = initYt;
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
+  /* ==========================================================
      LANGUAGE SWITCHER (EN / ID / AR)
      ========================================================== */
   const root = document.documentElement;
@@ -379,20 +467,6 @@
     return map[id] || byId[id]?.sub || "";
   }
 
-  function syncNasyidSelectLabels(lang) {
-    const select = $("#nasyidSelect");
-    if (!select) return;
-    [...select.options].forEach((opt, idx) => {
-      const track = NASYID_TRACKS[idx];
-      if (track) opt.textContent = track.title[lang] || track.title.en;
-    });
-    const activeTrack = NASYID_TRACKS[select.selectedIndex] || NASYID_TRACKS[0];
-    const titleEl = $("#nasyidTitle");
-    if (titleEl && activeTrack) {
-      titleEl.textContent = activeTrack.title[lang] || activeTrack.title.en;
-    }
-  }
-
   function applyLang(lang, persist = true) {
     if (!I18N[lang]) lang = "en";
     currentLang = lang;
@@ -419,7 +493,8 @@
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });
 
-    syncNasyidSelectLabels(lang);
+    renderTrackSelect();
+    syncPlayerUI(lang);
 
     if (persist) {
       try {
@@ -440,102 +515,35 @@
     btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
   });
 
-  /* ==========================================================
-     NASAYID / AUDIO PLAYER
-     ========================================================== */
-  const audioEl = $("#nasyidAudio");
-  const playBtn = $("#nasyidPlayBtn");
-  const playIcon = $("#nasyidPlayIcon");
-  const quickToggle = $("#nasyidToggle");
-  const selectEl = $("#nasyidSelect");
-  const titleEl = $("#nasyidTitle");
-  const muteBtn = $("#nasyidMuteBtn");
-  const volIcon = $("#nasyidVolIcon");
-  const volRange = $("#nasyidVolume");
-
-  function syncAudioUI() {
-    const isPlaying = audioEl && !audioEl.paused;
-    if (playIcon) {
-      playIcon.className = isPlaying ? "fa-solid fa-pause" : "fa-solid fa-play";
+  function toggleAudioPlay() {
+    if (!ytReady) {
+      wantPlay = !wantPlay;
+      return;
     }
-    if (playBtn) {
-      playBtn.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
-    }
-    if (quickToggle) {
-      quickToggle.setAttribute("aria-pressed", String(isPlaying));
-      quickToggle.classList.toggle("is-playing", Boolean(isPlaying));
-    }
-    if (volIcon && audioEl) {
-      const muted = audioEl.muted || audioEl.volume === 0;
-      volIcon.className = muted
-        ? "fa-solid fa-volume-xmark"
-        : audioEl.volume < 0.5
-        ? "fa-solid fa-volume-low"
-        : "fa-solid fa-volume-high";
-    }
+    if (ytPlaying) yt.pauseVideo();
+    else yt.playVideo();
   }
 
-  function initNasyidPlayer() {
-    if (!audioEl) return;
+  playBtn?.addEventListener("click", toggleAudioPlay);
+  quickToggles.forEach((btn) => btn.addEventListener("click", toggleAudioPlay));
 
-    if (selectEl) {
-      selectEl.innerHTML = NASYID_TRACKS.map(
-        (t, idx) => `<option value="${esc(t.src)}" data-idx="${idx}">${esc(t.title[currentLang] || t.title.en)}</option>`
-      ).join("");
-    }
-
-    const loadTrack = (index, autoplay = false) => {
-      const track = NASYID_TRACKS[index] || NASYID_TRACKS[0];
-      if (!track) return;
-      if (selectEl) selectEl.selectedIndex = index;
-      if (titleEl) titleEl.textContent = track.title[currentLang] || track.title.en;
-      audioEl.src = track.src;
-      if (autoplay) {
-        audioEl.play().catch(() => {});
-      }
-      syncAudioUI();
-    };
-
-    loadTrack(0, false);
-
-    if (volRange) {
-      audioEl.volume = parseFloat(volRange.value) || 0.7;
-      volRange.addEventListener("input", () => {
-        audioEl.volume = parseFloat(volRange.value);
-        if (audioEl.volume > 0) audioEl.muted = false;
-        if (muteBtn) muteBtn.setAttribute("aria-pressed", String(audioEl.muted));
-        syncAudioUI();
-      });
-    }
-
-    const togglePlay = () => {
-      if (!audioEl.src) loadTrack(selectEl ? selectEl.selectedIndex : 0, false);
-      if (audioEl.paused) {
-        audioEl.play().catch(() => {});
-      } else {
-        audioEl.pause();
-      }
-      syncAudioUI();
-    };
-
-    playBtn?.addEventListener("click", togglePlay);
-    quickToggle?.addEventListener("click", togglePlay);
-
-    selectEl?.addEventListener("change", () => {
-      const wasPlaying = !audioEl.paused;
-      loadTrack(selectEl.selectedIndex, wasPlaying);
+  catPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const cat = pill.dataset.cat;
+      if (!cat || !MEDIA_TRACKS[cat] || cat === activeCat) return;
+      selectTrack(cat, 0, ytPlaying);
     });
+  });
 
-    muteBtn?.addEventListener("click", () => {
-      audioEl.muted = !audioEl.muted;
-      muteBtn.setAttribute("aria-pressed", String(audioEl.muted));
-      syncAudioUI();
-    });
+  trackSelect?.addEventListener("change", () => {
+    selectTrack(activeCat, Number(trackSelect.value) || 0, ytPlaying);
+  });
 
-    audioEl.addEventListener("play", syncAudioUI);
-    audioEl.addEventListener("pause", syncAudioUI);
-    audioEl.addEventListener("volumechange", syncAudioUI);
-  }
+  expandBtn?.addEventListener("click", () => {
+    const open = !panel.classList.contains("open");
+    panel.classList.toggle("open", open);
+    expandBtn.setAttribute("aria-expanded", String(open));
+  });
 
   /* ==========================================================
      THEME
@@ -719,7 +727,6 @@
      FLOATING PROJECT WINDOW
      ========================================================== */
   const modal = $("#modal");
-  const panel = $(".modal__panel", modal);
   const tabsEl = $("#modalTabs");
   const chipsEl = $("#modalChips");
   const gridEl = $("#modalGrid");
@@ -812,95 +819,73 @@
     renderItems();
   }
 
-  function openModal(id, trigger) {
-    lastTrigger = trigger || null;
+  function openModal(id, triggerEl) {
+    lastTrigger = triggerEl || document.activeElement;
     showProject(id);
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("no-scroll");
-    setTimeout(() => $(".icon-btn[data-close]", modal)?.focus({ preventScroll: true }), 60);
+    document.body.style.overflow = "hidden";
+    setTimeout(() => {
+      if (searchEl) searchEl.focus();
+    }, 60);
   }
 
   function closeModal() {
-    if (!modal.classList.contains("open")) return;
+    if (!modal || !modal.classList.contains("open")) return;
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("no-scroll");
-    if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+    document.body.style.overflow = "";
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
   }
 
   document.addEventListener("click", (e) => {
-    const opener = e.target.closest("[data-open]");
+    const opener = e.target.closest && e.target.closest("[data-open]");
     if (opener) {
       e.preventDefault();
       openModal(opener.dataset.open, opener);
       return;
     }
-    if (e.target.closest("[data-close]")) closeModal();
-  });
 
-  tabsEl?.addEventListener("click", (e) => {
-    const tab = e.target.closest("[data-tab]");
-    if (tab) showProject(tab.dataset.tab);
-  });
+    if (e.target.closest && e.target.closest("[data-close]")) {
+      closeModal();
+      return;
+    }
 
-  chipsEl?.addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-group]");
-    if (!chip) return;
-    state.group = chip.dataset.group;
-    $$(".chip-btn", chipsEl).forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
-    renderItems();
+    const tab = e.target.closest && e.target.closest("[data-tab]");
+    if (tab && tab.dataset.tab !== state.id) {
+      showProject(tab.dataset.tab);
+      return;
+    }
+
+    const chip = e.target.closest && e.target.closest("[data-group]");
+    if (chip) {
+      state.group = chip.dataset.group;
+      $$(".chip-btn", chipsEl).forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.group === state.group))
+      );
+      renderItems();
+    }
   });
 
   searchEl?.addEventListener("input", () => {
-    state.q = searchEl.value;
+    state.q = searchEl.value || "";
     renderItems();
   });
 
   document.addEventListener("keydown", (e) => {
-    if (!modal?.classList.contains("open")) return;
     if (e.key === "Escape") {
       closeModal();
-      return;
-    }
-    if (e.key !== "Tab") return;
-    const focusable = $$("button, a[href], input", panel).filter((el) => el.offsetParent !== null);
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
+      setMenu(false);
     }
   });
 
   /* ==========================================================
-     IMAGE FALLBACKS + INIT
+     FOOTER YEAR & INIT
      ========================================================== */
-  document.addEventListener(
-    "error",
-    (e) => {
-      if (e.target.tagName === "IMG") e.target.classList.add("img-fail");
-    },
-    true
-  );
-  $$("img").forEach((img) => {
-    if (img.complete && img.naturalWidth === 0) img.classList.add("img-fail");
-  });
+  const yearEl = $("#year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  initNasyidPlayer();
   applyLang(currentLang, false);
-
-  const year = $("#year");
-  if (year) year.textContent = new Date().getFullYear();
 })();
-
-const brandLogo = document.getElementById("brandLogo");
-if (brandLogo) {
-  brandLogo.addEventListener("error", () => {
-    brandLogo.style.display = "none";
-  });
-}
