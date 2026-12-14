@@ -258,11 +258,11 @@
       sub: "Websites, Python & Django work",
       items: [
         { title: "Profile Website", desc: "Simple profile website.", url: PAGES + "tugas-sampingan/website-profil/feedback", type: "web", img: "./galeri/portofolio.jpg" },
-        { title: "Slicing Website", desc: "Coca-Cola / Nutriboost website slicing.", url: PAGES + "slecing/index.html", type: "web", img: "./galeri/UI.png" },
-        { title: "Python", desc: "Python code for a prayer-times program.", url: "https://github.com/abdullahnh2003-maker/python3-intro/blob/main/Tugas/tugas-semester/main.py", type: "code", img: "./galeri/UI.png" },
-        { title: "Jadwal Sholat Harian", desc: "Built out of boredom and to practice working with AI.", url: PAGES + "tugas-sampingan/belajar/python.html", type: "web", img: "./galeri/UI.png" },
-        { title: "Jadwal Sholat & Kalender", desc: "Built out of boredom and to practice working with AI.", url: PAGES + "tugas-sampingan/belajar/kalender.html", type: "web", img: "./galeri/UI.png" },
-        { title: "Code Web Perpus", desc: "Library website made with Django and SQL as a school assignment (with AI help).", url: "https://github.com/abdullahnh2003-maker/perpus-skl", type: "code", img: "./galeri/UI.png" },
+        { title: "Slicing Website", desc: "Coca-Cola / Nutriboost website slicing.", url: PAGES + "slecing/index.html", type: "web", img: "./galeri/portofolio.jpg" },
+        { title: "Python", desc: "Python code for a prayer-times program.", url: "https://github.com/abdullahnh2003-maker/python3-intro/blob/main/Tugas/tugas-semester/main.py", type: "code", img: "./galeri/portofolio.jpg" },
+        { title: "Jadwal Sholat Harian", desc: "Built out of boredom and to practice working with AI.", url: PAGES + "tugas-sampingan/belajar/python.html", type: "web", img: "./galeri/portofolio.jpg" },
+        { title: "Jadwal Sholat & Kalender", desc: "Built out of boredom and to practice working with AI.", url: PAGES + "tugas-sampingan/belajar/kalender.html", type: "web", img: "./galeri/portofolio.jpg" },
+        { title: "Code Web Perpus", desc: "Library website made with Django and SQL as a school assignment (with AI help).", url: "https://github.com/abdullahnh2003-maker/perpus-skl", type: "code", img: "./galeri/portofolio.jpg" },
       ],
     },
     {
@@ -282,9 +282,9 @@
       icon: "fa-spell-check",
       sub: "Unit 1, Unit 2 & Unit 3 projects",
       items: [
-        { title: "Unit 1", desc: "English project · Unit 1", url: driveShare("1SjcqTUZEpcXDGz41GlLvTYgDqBaZAB3Z"), type: "file", img: "./galeri/UI.png" },
-        { title: "Unit 2", desc: "English project · Unit 2", url: driveShare("1XxkoDpQVuER2LyuaCZ5cfM9LHikg9gqd"), type: "file", img: "./galeri/UI.png" },
-        { title: "Unit 3", desc: "English project · Unit 3", url: driveShare("1ca6zm6BjXAmKA8GKzQCK5s5Ie56ooV2A"), type: "file", img: "./galeri/UI.png" },
+        { title: "Unit 1", desc: "English project · Unit 1", url: driveShare("1SjcqTUZEpcXDGz41GlLvTYgDqBaZAB3Z"), type: "file", img: "https://images.pexels.com/photos/256417/pexels-photo-256417.jpeg" },
+        { title: "Unit 2", desc: "English project · Unit 2", url: driveShare("1XxkoDpQVuER2LyuaCZ5cfM9LHikg9gqd"), type: "file", img: "https://images.pexels.com/photos/256417/pexels-photo-256417.jpeg" },
+        { title: "Unit 3", desc: "English project · Unit 3", url: driveShare("1ca6zm6BjXAmKA8GKzQCK5s5Ie56ooV2A"), type: "file", img: "https://images.pexels.com/photos/256417/pexels-photo-256417.jpeg" },
       ],
     },
     {
