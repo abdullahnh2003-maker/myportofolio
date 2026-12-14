@@ -1,6 +1,6 @@
 /* ==========================================================
    Abdullah-b. — Portfolio · script.js
-   Theme toggle · language switcher (EN/ID/AR) · nasyid & murottal player
+   Theme toggle · language switcher (EN/ID/AR) · local audio player
    Typing effect · reveal on scroll · floating project window
    ========================================================== */
 (() => {
@@ -20,20 +20,25 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ==========================================================
-     NASYID & MUROTTAL TRACKS (YouTube) — edit title & ytId here
-     ytId = kode setelah /embed/ pada link YouTube
+     LOCAL AUDIO TRACKS — folder: ./audio/
      ========================================================== */
-  const MEDIA_TRACKS = {
-    nasyid: [
-      { id: "nasyid-1", ytId: "zdVry-xgAxg", title: { en: "Nasyid 1", id: "Nasyid 1", ar: "نشيد ١" } },
-      { id: "nasyid-2", ytId: "rzs48ktTn1Q", title: { en: "Nasyid 2", id: "Nasyid 2", ar: "نشيد ٢" } },
-    ],
-    murottal: [
-      { id: "murottal-1", ytId: "RdJ-qW1eJSc", title: { en: "Murottal 1", id: "Murottal 1", ar: "تلاوة ١" } },
-      { id: "murottal-2", ytId: "QMdiQn69mWw", title: { en: "Murottal 2", id: "Murottal 2", ar: "تلاوة ٢" } },
-      { id: "murottal-3", ytId: "VsaigRdKVro", title: { en: "Murottal 3", id: "Murottal 3", ar: "تلاوة ٣" } },
-    ],
-  };
+  const AUDIO_TRACKS = [
+    {
+      id: "mawtini",
+      src: "./audio/Mawtini.mp3",
+      title: { en: "Mawtini", id: "Mawtini", ar: "موطني" },
+    },
+    {
+      id: "surah-noor",
+      src: "./audio/Surah-Noor.mp3",
+      title: { en: "Surah-Noor", id: "Surah-Noor", ar: "سورة النور" },
+    },
+    {
+      id: "ya-hafizul-quran",
+      src: "./audio/YaHafizulQuran.mp3",
+      title: { en: "YaHafizulQuran", id: "YaHafizulQuran", ar: "يا حافظ القرآن" },
+    },
+  ];
 
   /* ==========================================================
      TRANSLATIONS (EN / ID / AR)
@@ -47,8 +52,7 @@
       navProjects: "Projects",
       navSkills: "Skills",
       navContact: "Contact",
-      catBadgeNasyid: "Nasyid",
-      catBadgeMurottal: "Murottal",
+      audioBadge: "Audio",
       heroEyebrow: "Front-end Web Developer · Indonesia",
       heroGreeting: "Hello, I'm",
       heroLead: 'A <strong>programmer</strong> who loves creating beautiful, modern and interactive websites.',
@@ -106,8 +110,7 @@
       navProjects: "Proyek",
       navSkills: "Keahlian",
       navContact: "Kontak",
-      catBadgeNasyid: "Nasyid",
-      catBadgeMurottal: "Murottal",
+      audioBadge: "Audio",
       heroEyebrow: "Pengembang Web Front-end · Indonesia",
       heroGreeting: "Halo, saya",
       heroLead: "Seorang <strong>programmer</strong> yang suka membuat website indah, modern, dan interaktif.",
@@ -165,8 +168,7 @@
       navProjects: "المشاريع",
       navSkills: "المهارات",
       navContact: "تواصل معي",
-      catBadgeNasyid: "نشيد",
-      catBadgeMurottal: "تلاوة",
+      audioBadge: "صوت",
       heroEyebrow: "مطور واجهات أمامية · إندونيسيا",
       heroGreeting: "مرحباً، أنا",
       heroLead: "<strong>مبرمج</strong> يحب بناء مواقع ويب جميلة وعصرية وتفاعلية.",
@@ -336,7 +338,7 @@
   const byId = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));
 
   /* ==========================================================
-     MEDIA PLAYER (NASYID & MUROTTAL) — YouTube IFrame API
+     LOCAL AUDIO PLAYER — ./audio/
      ========================================================== */
   const playBtn = $("#mediaPlayBtn");
   const playIcon = $("#mediaPlayIcon");
@@ -344,99 +346,92 @@
   const badgeEl = $("#mediaCategoryBadge");
   const trackTitleEl = $("#mediaTrackTitle");
   const trackSelect = $("#mediaTrackSelect");
-  const catPills = $$(".cat-pill");
   const expandBtn = $("#playerExpand");
   const panel = $("#playerPanel");
+  const audioEl = $("#localAudioPlayer");
 
-  let activeCat = "nasyid";
   let activeIdx = 0;
-  let yt = null;
-  let ytReady = false;
-  let ytPlaying = false;
-  let wantPlay = false;
+  let audioPlaying = false;
 
-  const trackList = () => MEDIA_TRACKS[activeCat] || MEDIA_TRACKS.nasyid;
-  const currentTrack = () => trackList()[activeIdx] || trackList()[0];
-
-  function getCategoryBadgeText(cat, lang) {
-    const dict = I18N[lang] || I18N.en;
-    return cat === "murottal" ? dict.catBadgeMurottal : dict.catBadgeNasyid;
-  }
+  const currentTrack = () => AUDIO_TRACKS[activeIdx] || AUDIO_TRACKS[0];
 
   function syncPlayerUI(lang = currentLang) {
     const track = currentTrack();
-    if (playIcon) playIcon.className = ytPlaying ? "fa-solid fa-pause" : "fa-solid fa-play";
-    playBtn?.setAttribute("aria-label", ytPlaying ? "Pause" : "Play");
+    const dict = I18N[lang] || I18N.en;
+    if (playIcon) playIcon.className = audioPlaying ? "fa-solid fa-pause" : "fa-solid fa-play";
+    playBtn?.setAttribute("aria-label", audioPlaying ? "Pause" : "Play");
     quickToggles.forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(ytPlaying));
-      btn.classList.toggle("is-playing", ytPlaying);
+      btn.setAttribute("aria-pressed", String(audioPlaying));
+      btn.classList.toggle("is-playing", audioPlaying);
     });
-    if (badgeEl) badgeEl.textContent = getCategoryBadgeText(activeCat, lang);
+    if (badgeEl) badgeEl.textContent = dict.audioBadge;
     if (trackTitleEl && track) trackTitleEl.textContent = track.title[lang] || track.title.en;
   }
 
   function renderTrackSelect() {
-    catPills.forEach((pill) => pill.classList.toggle("is-active", pill.dataset.cat === activeCat));
     if (!trackSelect) return;
-    trackSelect.innerHTML = trackList()
-      .map(
-        (t, i) =>
-          `<option value="${i}" ${i === activeIdx ? "selected" : ""}>${esc(t.title[currentLang] || t.title.en)}</option>`
-      )
-      .join("");
+    trackSelect.innerHTML = AUDIO_TRACKS.map(
+      (t, i) =>
+        `<option value="${i}" ${i === activeIdx ? "selected" : ""}>${esc(t.title[currentLang] || t.title.en)}</option>`
+    ).join("");
   }
 
   function loadTrack(autoplay) {
-    if (!ytReady) {
-      wantPlay = autoplay;
-      return;
+    if (!audioEl) return;
+    const track = currentTrack();
+    if (!track) return;
+    audioEl.src = encodeURI(track.src);
+    audioEl.load();
+    if (autoplay) {
+      audioEl.play().catch(() => {
+        audioPlaying = false;
+        syncPlayerUI();
+      });
     }
-    const id = currentTrack().ytId;
-    if (autoplay) yt.loadVideoById(id);
-    else yt.cueVideoById(id);
   }
 
-  function selectTrack(cat, idx, autoplay) {
-    activeCat = MEDIA_TRACKS[cat] ? cat : "nasyid";
-    activeIdx = idx;
+  function selectTrack(idx, autoplay) {
+    activeIdx = ((idx % AUDIO_TRACKS.length) + AUDIO_TRACKS.length) % AUDIO_TRACKS.length;
     renderTrackSelect();
     syncPlayerUI();
     loadTrack(autoplay);
   }
 
   function nextTrack() {
-    selectTrack(activeCat, (activeIdx + 1) % trackList().length, true);
+    selectTrack(activeIdx + 1, true);
   }
 
-  function initYt() {
-    yt = new YT.Player("ytPlayerMount", {
-      width: "100%",
-      height: "100%",
-      videoId: currentTrack().ytId,
-      playerVars: { playsinline: 1, rel: 0 },
-      events: {
-        onReady: () => {
-          ytReady = true;
-          if (wantPlay) yt.playVideo();
-        },
-        onStateChange: (e) => {
-          ytPlaying = e.data === 1;
-          if (e.data === 0) nextTrack();
-          syncPlayerUI();
-        },
-      },
-    });
+  function toggleAudioPlay() {
+    if (!audioEl) return;
+    if (!audioEl.getAttribute("src")) {
+      loadTrack(true);
+      return;
+    }
+    if (audioPlaying) {
+      audioEl.pause();
+    } else {
+      audioEl.play().catch(() => {
+        audioPlaying = false;
+        syncPlayerUI();
+      });
+    }
   }
 
-  if (window.YT && window.YT.Player) {
-    initYt();
-  } else {
-    window.onYouTubeIframeAPIReady = initYt;
-    const s = document.createElement("script");
-    s.src = "https://www.youtube.com/iframe_api";
-    s.async = true;
-    document.head.appendChild(s);
-  }
+  audioEl?.addEventListener("play", () => {
+    audioPlaying = true;
+    syncPlayerUI();
+  });
+
+  audioEl?.addEventListener("pause", () => {
+    audioPlaying = false;
+    syncPlayerUI();
+  });
+
+  audioEl?.addEventListener("ended", () => {
+    nextTrack();
+  });
+
+  loadTrack(false);
 
   /* ==========================================================
      LANGUAGE SWITCHER (EN / ID / AR)
@@ -515,28 +510,11 @@
     btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
   });
 
-  function toggleAudioPlay() {
-    if (!ytReady) {
-      wantPlay = !wantPlay;
-      return;
-    }
-    if (ytPlaying) yt.pauseVideo();
-    else yt.playVideo();
-  }
-
   playBtn?.addEventListener("click", toggleAudioPlay);
   quickToggles.forEach((btn) => btn.addEventListener("click", toggleAudioPlay));
 
-  catPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const cat = pill.dataset.cat;
-      if (!cat || !MEDIA_TRACKS[cat] || cat === activeCat) return;
-      selectTrack(cat, 0, ytPlaying);
-    });
-  });
-
   trackSelect?.addEventListener("change", () => {
-    selectTrack(activeCat, Number(trackSelect.value) || 0, ytPlaying);
+    selectTrack(Number(trackSelect.value) || 0, audioPlaying);
   });
 
   expandBtn?.addEventListener("click", () => {
