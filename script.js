@@ -263,6 +263,7 @@
         { title: "Jadwal Sholat Harian", desc: "Built out of boredom and to practice working with AI.", url: PAGES + "tugas-sampingan/belajar/python.html", type: "web", img: "./galeri/portofolio.jpg" },
         { title: "Jadwal Sholat & Kalender", desc: "Built out of boredom and to practice working with AI.", url: PAGES + "tugas-sampingan/belajar/kalender.html", type: "web", img: "./galeri/portofolio.jpg" },
         { title: "Code Web Perpus", desc: "Library website made with Django and SQL as a school assignment (with AI help).", url: "https://github.com/abdullahnh2003-maker/perpus-skl", type: "code", img: "./galeri/portofolio.jpg" },
+        { title: "Web Habit Pulse", desc: "Library website made with React and LocalStorage as a school assignment (with AI help).", url: "https://habitpulse-khaki.vercel.app/", type: "web", img: "./galeri/portofolio.jpg" },
       ],
     },
     {
