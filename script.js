@@ -257,13 +257,13 @@
       icon: "fa-laptop-code",
       sub: "Websites, Python & Django work",
       items: [
-        { title: "Profile Website", desc: "Simple profile website.", url: PAGES + "tugas-sampingan/website-profil/feedback", type: "web", img: "./galeri/portofolio.jpg" },
-        { title: "Slicing Website", desc: "Coca-Cola / Nutriboost website slicing.", url: PAGES + "slecing/index.html", type: "web", img: "./galeri/portofolio.jpg" },
+        { title: "Profile Website", desc: "Simple profile website.", url: PAGES + "tugas-sampingan/website-profil/feedback", type: "web", img: "./galeri/profile.png" },
+        { title: "Slicing Website", desc: "Coca-Cola / Nutriboost website slicing.", url: PAGES + "slecing/index.html", type: "web", img: "./galeri/slecing.png" },
         { title: "Python", desc: "Python code for a prayer-times program.", url: "https://github.com/abdullahnh2003-maker/python3-intro/blob/main/Tugas/tugas-semester/main.py", type: "code", img: "./galeri/portofolio.jpg" },
-        { title: "Jadwal Sholat Harian", desc: "Built out of boredom and to practice working with AI.", url: PAGES + "tugas-sampingan/belajar/python.html", type: "web", img: "./galeri/portofolio.jpg" },
-        { title: "Jadwal Sholat & Kalender", desc: "Built out of boredom and to practice working with AI.", url: PAGES + "tugas-sampingan/belajar/kalender.html", type: "web", img: "./galeri/portofolio.jpg" },
+        { title: "Jadwal Sholat Harian", desc: "Built out of boredom and to practice working with AI.", url: PAGES + "tugas-sampingan/belajar/python.html", type: "web", img: "./galeri/jadwal.png" },
+        { title: "Jadwal Sholat & Kalender", desc: "Built out of boredom and to practice working with AI.", url: PAGES + "tugas-sampingan/belajar/kalender.html", type: "web", img: "./galeri/sholat.png" },
         { title: "Code Web Perpus", desc: "Library website made with Django and SQL as a school assignment (with AI help).", url: "https://github.com/abdullahnh2003-maker/perpus-skl", type: "code", img: "./galeri/portofolio.jpg" },
-        { title: "Web Habit Pulse", desc: "Library website made with React and LocalStorage as a school assignment (with AI help).", url: "https://habitpulse-khaki.vercel.app/", type: "web", img: "./galeri/portofolio.jpg" },
+        { title: "Web Habit Pulse", desc: "Library website made with React and LocalStorage as a school assignment (with AI help).", url: "https://habitpulse-khaki.vercel.app/", type: "web", img: "./galeri/react.png" },
       ],
     },
     {
